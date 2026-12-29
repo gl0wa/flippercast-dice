@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dice Roller · FlipperCast catalogue</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #faf4e5; color: #24211d; font: 1.125rem/1.5 system-ui, sans-serif }
+    main { width: min(58rem, 90%); margin: clamp(2rem, 10vh, 8rem) auto }
+    header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; border-block-start: 2px solid; padding-block: 1rem }
+    header { justify-content: space-between; font: bold .9rem monospace; letter-spacing: .08em; text-transform: uppercase }
+    section { display: flex; align-items: center; justify-content: space-between; padding-block: clamp(2rem, 9vh, 7rem); gap: 2rem }
+    svg { width: 31%; flex-shrink: 0; transform: rotate(12deg); margin-right: 3% }
+    h1 { font-size: clamp(3rem, 7.6vw, 5.4rem); line-height: 1; letter-spacing: -.075em; margin: 0 }
+    p { max-width: 39ch; margin: 1.5rem 0 }
+    a { color: #962e19; font-weight: 650; text-underline-offset: .2em }
+    a:hover { text-decoration-thickness: .16em }
+    .primary { display: inline-block; background: #b73c22; color: white; padding: .8rem 1.3rem; border-radius: .4rem; text-decoration: none }
+    .primary:hover { background: #962e19 }
+    footer { font-size: 1rem }
+    @media (max-width: 42rem) {
+      section { align-items: start; flex-direction: column-reverse }
+      svg { width: 7rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><span>FlipperCast</span><span>Independent catalogue</span></header>
+    <section>
+      <div>
+        <h1>Dice Roller</h1>
+        <p>Press <strong>OK</strong> in FlipperCast to roll a six-sided die. Press again to reroll.</p>
+        <p>Add the catalogue URL to a compatible host, or download the package for local use.</p>
+        <a class="primary" href="catalog.json">Open catalogue JSON ↗</a>
+      </div>
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <rect x="7" y="12" width="210" height="207" rx="40" fill="#24211d"/>
+        <rect x="3" y="3" width="210" height="203" rx="40" fill="#b73c22" stroke="#24211d" stroke-width="5"/>
+        <g fill="#faf4e5">
+          <circle cx="60" cy="48" r="20"/><circle cx="156" cy="48" r="20"/>
+          <circle cx="60" cy="105" r="20"/><circle cx="156" cy="105" r="20"/>
+          <circle cx="60" cy="162" r="20"/><circle cx="156" cy="162" r="20"/>
+        </g>
+      </svg>
+    </section>
+    <footer>
+      <a href="dice.fcp.json" download>Download package</a>
+      <a href="release.json">Release &amp; SHA-256</a>
+      <a href="https://github.com/gl0wa/flippercast-dice/blob/main/AUTHORING.md">Author guide</a>
+      <a href="https://github.com/gl0wa/flippercast-dice">Source</a>
+    </footer>
+  </main>
+</body>
+</html>
