@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.dice",
+    "version": "1.0.0",
+    "name": "Dice Roller",
+    "description": "Press OK to roll one six-sided die. Press again to reroll.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-dice",
+    "license": "MIT",
+    "category": "games",
+    "artwork": {
+      "glyph": "D6",
+      "color": "#B73C22"
+    },
+    "entry": "main",
+    "runtime": "^1.0.0",
+    "sdk": "^1.0.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": []
+  },
+  "path": "dice.fcp.json",
+  "size": 732,
+  "sha256": "ffc5ce71106a20705468ad908b8b147f67aa3544c3c5b4f1350091d90acd2ed6"
+}

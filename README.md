@@ -1,17 +1,46 @@
-# flippercast-dice
+# Dice Roller
 
-Independent Dice Roller example and catalogue
+Press **OK** (select or Enter) in a compatible [FlipperCast](https://github.com/gl0wa/flippercast)
+host to roll one six-sided die. Press again to reroll. The host performs the
+roll. The app is a single declarative JSON file with no scripts, external
+assets, permissions, telemetry or backend.
 
-Part of [FlipperCast](https://github.com/gl0wa/flippercast), a local-first TV launcher for Flipper Zero. Experimental development, no supported hardware release yet.
+## Add a second catalogue
 
-## Build plan
+Keep your existing catalogue and add this independent source in a host that
+supports custom catalogues.
 
-1. Pin dependencies and publish reproducible build and validation commands in CI.
-2. Exercise bounded declarative packages and input across offline and hybrid modes.
-3. Publish sanitized physical results and checksums before claiming device support.
+```text
+https://gl0wa.github.io/flippercast-dice/catalog.json
+```
 
-No project backend or telemetry. Keep credentials, captures, personal media and device configuration outside source control. Hybrid uses proprietary Google Cast services. Offline builds must ship local resources.
+Check the publisher (`gl0wa`) and app ID (`io.github.gl0wa.dice`) before
+installing. The [catalogue](https://gl0wa.github.io/flippercast-dice/)
+also links to the [package](https://gl0wa.github.io/flippercast-dice/dice.fcp.json)
+and its [release metadata](https://gl0wa.github.io/flippercast-dice/release.json).
+For offline verification, save all three JSON files together without reformatting.
 
-[Core](https://github.com/gl0wa/flippercast) · [Receiver](https://github.com/gl0wa/flippercast-receiver) · [SDK](https://github.com/gl0wa/flippercast-sdk) · [Apps](https://github.com/gl0wa/flippercast-apps) · [Catalogue](https://github.com/gl0wa/flippercast-catalog) · [Dice](https://github.com/gl0wa/flippercast-dice)
+The manifest targets SDK and runtime `^1.0.0` in local and hybrid mode.
+Local use needs no network after installation. Hybrid hosts use proprietary
+Google Cast services. This example is experimental. SDK validation covers the
+package and host requirements. Physical input, casting and device support
+remain unverified.
 
-MIT licensed. Third-party components retain their own terms.
+## Reproduce the checks
+
+Use Git, npm and Node.js 24.24.0 (see [.node-version](.node-version)).
+Run from the repository root. The first command downloads and builds the
+[pinned public SDK](https://github.com/gl0wa/flippercast-sdk/tree/e9b390d730b293a6a51ec455b77d7724843baa74)
+with its lockfile. The remaining commands work offline.
+
+```sh
+sh scripts/setup-sdk.sh
+node scripts/catalog.mjs
+node --test scripts/catalog.test.mjs
+node .sdk/bin/flippercast.js verify catalog.json
+```
+
+See the [author guide](AUTHORING.md) to change the die, publish a separate
+catalogue and check the deployed bytes.
+
+[MIT license](LICENSE) · [SDK contract](https://github.com/gl0wa/flippercast-sdk/blob/e9b390d730b293a6a51ec455b77d7724843baa74/CONTRACT.md)
