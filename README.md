@@ -44,3 +44,9 @@ See the [author guide](AUTHORING.md) to change the die, publish a separate
 catalogue and check the deployed bytes.
 
 [MIT license](LICENSE) · [SDK contract](https://github.com/gl0wa/flippercast-sdk/blob/e9b390d730b293a6a51ec455b77d7724843baa74/CONTRACT.md)
+
+## Phone import
+
+Save the [catalogue QR image](catalog-qr.png) or enter `https://gl0wa.github.io/flippercast-dice/catalog.json` manually. The QR contains only the public index URL. In the paired phone companion choose **Catalogues → + Add** and decode the image locally. Compare the address and publisher before enabling web import. For a disconnected network transfer the actual index and packages by file.
+
+Forks should replace the QR image and printed URL together. Encode the new index URL as a plain QR Code with error correction level M, four quiet modules and a white background. This image was generated offline with ZXing Core 3.5.4. No generator script or hosted QR service runs on a device.

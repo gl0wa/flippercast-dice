@@ -23,7 +23,12 @@
       section { align-items: start; flex-direction: column-reverse }
       svg { width: 7rem }
     }
-  </style>
+    .scan { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding-block: 1rem }
+  .scan img { display: block; border-radius: .3rem }
+  .scan div { flex: 1 1 15rem; min-width: 0 }
+  .scan p { margin: .4rem 0 }
+  .scan a { overflow-wrap: anywhere; font-size: .95rem }
+</style>
 </head>
 <body>
   <main>
@@ -45,6 +50,14 @@
         </g>
       </svg>
     </section>
+    <aside class="scan">
+      <a href="catalog-qr.png" download><img width="164" height="164" src="catalog-qr.png" alt="Save the Dice Roller catalogue QR code"></a>
+      <div>
+        <strong>Add from your phone</strong>
+        <p>Save the QR image. In the paired companion, open Catalogues, choose + Add and select the image. Review the decoded URL before allowing web import.</p>
+        <a href="catalog.json">https://gl0wa.github.io/flippercast-dice/catalog.json</a>
+      </div>
+    </aside>
     <footer>
       <a href="dice.fcp.json" download>Download package</a>
       <a href="release.json">Release &amp; SHA-256</a>
